@@ -1,7 +1,12 @@
 // Enregistre une partie (nom, score, niveau, date) dans le navigateur
 function enregistrerScore(nom, score, niveau) {
   const parties = JSON.parse(localStorage.getItem("parties") || "[]");
-  parties.push({ nom, score, niveau, date: new Date().toLocaleString("fr-FR") });
+  parties.push({
+    nom,
+    score,
+    niveau,
+    date: new Date().toLocaleString("fr-FR"),
+  });
   localStorage.setItem("parties", JSON.stringify(parties));
 }
 
