@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlagQuiz</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ÉCRAN 1 : accueil (F1) -->
+    <section id="ecran-accueil">
+      <h2>Bienvenue</h2>
+      <label for="nom">Votre nom :</label>
+      <input type="text" id="nom" placeholder="Entrez votre nom" />
+      <p id="erreur-nom"></p>
+      <button id="btn-commencer">Commencer</button>
+    </section>
+
+    <!-- ÉCRAN 2 : question (F2, F3) -->
+    <section id="ecran-question" hidden>
+      <p id="numero-question">Question 1/10</p>
+      <img
+        id="drapeau"
+        src="les drapeaux/"
+        alt="Drapeau à deviner"
+        width="250"
+      />
+
+      <div id="choix">
+        <button class="choix">Choix 1</button>
+        <button class="choix">Choix 2</button>
+        <button class="choix">Choix 3</button>
+        <button class="choix">Choix 4</button>
+      </div>
+
+      <p id="message"></p>
+      <button id="btn-suivant" hidden>Suivant</button>
+    </section>
+
+    <!-- ÉCRAN 3 : résultat (F4, F5) -->
+    <section id="ecran-resultat" hidden>
+      <h2>Partie terminée</h2>
+      <p id="score-final">Score : 0/10</p>
+      <button id="btn-rejouer">Rejouer</button>
+      <button id="btn-menu">Menu principal</button>
+    </section>
+    <script src="pays.js"></script>
+    <script src="quiz.js"></script>
+    <script src="storage.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
