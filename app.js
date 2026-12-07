@@ -1,9 +1,9 @@
 // ----- Réglages -----
 const DOSSIER_DRAPEAUX = "les drapeaux"; // nom exact de votre dossier
-const NB_QUESTIONS = Math.min(10, PAYS.length);
+const NB_QUESTIONS_MAX = 10;
 
 // ----- État de la partie -----
-const etat = { nom: "", score: 0, numero: 0, vus: [], question: null };
+const etat = { nom: "", niveau: "facile", score: 0, numero: 0, nbQuestions: 10, vus: [], question: null };
 
 // ----- Éléments de la page -----
 const ecrans = {
@@ -22,13 +22,13 @@ function afficherEcran(nom) {
 }
 
 function afficherQuestion() {
-  etat.question = genererQuestion(PAYS, etat.vus);
+  etat.question = genererQuestion(PAYS, etat.vus, etat.niveau);
   etat.vus.push(etat.question.bonne.code);
   etat.numero++;
 
   document.getElementById(
     "numero-question"
-  ).textContent = `Question ${etat.numero}/${NB_QUESTIONS}`;
+  ).textContent = `Question ${etat.numero}/${etat.nbQuestions}`;
   document.getElementById("drapeau").src = encodeURI(
     `${DOSSIER_DRAPEAUX}/${etat.question.bonne.image}`
   );
@@ -57,10 +57,10 @@ function repondre(bouton) {
 }
 
 function terminerPartie() {
-  enregistrerScore(etat.nom, etat.score);
+  enregistrerScore(etat.nom, etat.score, etat.niveau);
   document.getElementById(
     "score-final"
-  ).textContent = `Score : ${etat.score}/${NB_QUESTIONS}`;
+  ).textContent = `Score : ${etat.score}/${etat.nbQuestions} (niveau ${etat.niveau})`;
   afficherEcran("resultat");
 }
 
@@ -68,6 +68,8 @@ function nouvellePartie() {
   etat.score = 0;
   etat.numero = 0;
   etat.vus = [];
+  // Nombre de questions : 10 au maximum, moins si le niveau a peu de drapeaux
+  etat.nbQuestions = Math.min(NB_QUESTIONS_MAX, paysDuNiveau(PAYS, etat.niveau).length);
   afficherQuestion();
   afficherEcran("question");
 }
@@ -81,6 +83,7 @@ document.getElementById("btn-commencer").addEventListener("click", () => {
   }
   document.getElementById("erreur-nom").textContent = "";
   etat.nom = nom;
+  etat.niveau = document.getElementById("niveau").value;
   nouvellePartie();
 });
 
@@ -89,7 +92,7 @@ boutonsChoix.forEach((bouton) =>
 );
 
 btnSuivant.addEventListener("click", () => {
-  if (etat.numero >= NB_QUESTIONS) {
+  if (etat.numero >= etat.nbQuestions) {
     terminerPartie();
   } else {
     afficherQuestion();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -8,12 +8,18 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- ÉCRAN 1 : accueil (F1) -->
+    <!-- ÉCRAN 1 : accueil (F1) + choix du niveau (F7) -->
     <section id="ecran-accueil">
       <h2>Bienvenue</h2>
       <label for="nom">Votre nom :</label>
       <input type="text" id="nom" placeholder="Entrez votre nom" />
       <p id="erreur-nom"></p>
+      <label for="niveau">Niveau de difficulté :</label>
+      <select id="niveau">
+        <option value="facile">Facile</option>
+        <option value="moyen">Moyen</option>
+        <option value="difficile">Difficile</option>
+      </select>
       <button id="btn-commencer">Commencer</button>
     </section>
 
